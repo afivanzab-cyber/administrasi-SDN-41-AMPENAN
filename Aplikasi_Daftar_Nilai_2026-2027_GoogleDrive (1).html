@@ -1,0 +1,1741 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Administrasi Daftar Nilai — 2026/2027</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;font-size:14px;background:#f5f7fa;color:#222}
+.no-print-bg{background:#f5f7fa}
+.app{max-width:1100px;margin:0 auto;padding:20px}
+.header{background:linear-gradient(135deg,#e1f5ee,#9fe1cb);border-radius:12px;padding:18px 24px;margin-bottom:18px;border:1px solid #5dcaa5}
+.header h1{font-size:20px;font-weight:700;color:#085041}
+.header p{font-size:13px;color:#0f6e56;margin-top:4px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.tab{padding:7px 16px;border-radius:8px;border:1px solid #ccc;font-size:13px;cursor:pointer;background:#fff;color:#555;transition:all 0.15s}
+.tab.active{background:#1d9e75;color:#fff;border-color:#1d9e75;font-weight:600}
+.tab:hover:not(.active){background:#eee}
+.view-tabs{display:flex;gap:6px;margin-bottom:14px}
+.view-tab{padding:6px 14px;border-radius:8px;border:1px solid #ccc;font-size:13px;cursor:pointer;background:#fff;color:#555}
+.view-tab.active{background:#185fa5;color:#fff;border-color:#185fa5;font-weight:600}
+.meta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.meta-field{display:flex;flex-direction:column;gap:4px}
+.meta-field label{font-size:11px;color:#666;font-weight:600;text-transform:uppercase;letter-spacing:0.5px}
+.meta-field input,.meta-field select{padding:7px 10px;border-radius:7px;border:1px solid #ccc;font-size:13px;background:#fff;color:#222;width:100%}
+.meta-field input:focus,.meta-field select:focus{outline:none;border-color:#1d9e75}
+.table-wrap{overflow-x:auto;border-radius:10px;border:1px solid #ddd;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:720px}
+thead tr{background:#f0f4f8}
+th{padding:9px 10px;text-align:center;font-weight:700;font-size:11px;color:#555;border-bottom:1px solid #ddd;white-space:nowrap;letter-spacing:0.3px}
+th.left{text-align:left}
+td{padding:6px 8px;text-align:center;border-bottom:1px solid #eee;color:#222}
+td.left{text-align:left}
+td input{width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:5px;font-size:12px;text-align:center;background:#fff;color:#222}
+td input:focus{outline:none;border-color:#1d9e75;background:#f0fff8}
+td input.name-input{text-align:left}
+.nilai-akhir{font-weight:700;font-size:13px}
+.predikat{padding:2px 9px;border-radius:10px;font-size:11px;font-weight:700;display:inline-block}
+.p-a{background:#eaf3de;color:#27500a}
+.p-b{background:#e6f1fb;color:#0c447c}
+.p-c{background:#faeeda;color:#633806}
+.p-d{background:#fcebeb;color:#791f1f}
+.tuntas{color:#0f6e56;font-weight:600;font-size:11px}
+.belum{color:#a32d2d;font-weight:600;font-size:11px}
+.actions{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.btn{padding:7px 16px;border-radius:8px;border:1px solid #ccc;font-size:13px;cursor:pointer;background:#fff;color:#333;display:inline-flex;align-items:center;gap:6px;font-weight:500}
+.btn:hover{background:#eee}
+.btn.primary{background:#1d9e75;color:#fff;border-color:#1d9e75}
+.btn.primary:hover{background:#0f6e56}
+.btn.blue{background:#185fa5;color:#fff;border-color:#185fa5}
+.btn.blue:hover{background:#0c447c}
+.btn.red{background:#fff;color:#a32d2d;border-color:#e24b4a}
+.btn.red:hover{background:#fcebeb}
+.btn.green{background:#1d9e75;color:#fff;border-color:#1d9e75}
+.btn.green:hover{background:#0f6e56}
+.btn.orange{background:#ef9f27;color:#fff;border-color:#ef9f27}
+.btn.orange:hover{background:#c47f1a}
+.btn.purple{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.btn.purple:hover{background:#5b21b6}
+.kkm-row{display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;flex-wrap:wrap}
+.kkm-row label{color:#555;font-weight:600}
+.kkm-row input{width:65px;padding:5px 8px;border:1px solid #ccc;border-radius:7px;font-size:13px}
+.legend{font-size:11px;color:#888;margin-top:8px;line-height:1.8}
+.section-title{font-size:14px;font-weight:700;color:#333;margin:14px 0 10px;display:flex;align-items:center;gap:6px}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
+.stat-card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px;text-align:center}
+.stat-label{font-size:11px;color:#888;margin-bottom:4px;font-weight:600;text-transform:uppercase;letter-spacing:0.3px}
+.stat-val{font-size:22px;font-weight:700;color:#222}
+.stat-val.green{color:#0f6e56}
+.stat-val.red{color:#a32d2d}
+.stat-val.blue{color:#185fa5}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+@media(max-width:600px){.two-col{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px}
+.box h3{font-size:13px;font-weight:700;margin-bottom:10px;color:#333;padding-bottom:6px;border-bottom:1px solid #eee}
+.dist-table{width:100%;border-collapse:collapse;font-size:12px}
+.dist-table th,.dist-table td{padding:7px 10px;border:1px solid #eee;text-align:center}
+.dist-table th{background:#f5f7fa;font-weight:700;font-size:11px;color:#666}
+.bar-wrap{background:#eee;border-radius:4px;height:12px;display:inline-block;width:80px;vertical-align:middle;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px;background:#1d9e75}
+.chart-wrap{position:relative;width:100%;height:200px;margin-bottom:14px;background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px}
+.tl-box{background:#fff;border:1px solid #ddd;border-radius:10px;padding:14px}
+.tl-box h3{font-size:13px;font-weight:700;margin-bottom:8px;color:#333;padding-bottom:6px;border-bottom:1px solid #eee}
+.tl-item{margin-bottom:10px;font-size:12px;line-height:1.7}
+.tl-label{font-weight:700;margin-bottom:2px}
+.tl-label.r{color:#a32d2d}
+.tl-label.p{color:#0f6e56}
+select{cursor:pointer}
+
+/* ===== KOREKSI SOAL ===== */
+.koreksi-panel{background:#fff;border:1px solid #ddd;border-radius:10px;padding:16px;margin-bottom:14px}
+.koreksi-panel h3{font-size:13px;font-weight:700;color:#333;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #eee;display:flex;align-items:center;gap:6px}
+.kunci-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.kunci-item{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#666;font-weight:600}
+.kunci-item span{font-size:10px;color:#888}
+.kunci-item input{width:38px;padding:5px 4px;border:1px solid #ccc;border-radius:6px;font-size:13px;text-align:center;text-transform:uppercase;font-weight:700}
+.kunci-item input:focus{outline:none;border-color:#1d9e75;background:#f0fff8}
+.kunci-item input.set{background:#e8faf3;border-color:#5dcaa5;color:#085041}
+.uraian-bobot-wrap{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.uraian-bobot-item{display:flex;align-items:center;gap:4px;font-size:12px;color:#555;background:#f5f7fa;border:1px solid #ddd;border-radius:8px;padding:5px 10px}
+.uraian-bobot-item label{font-weight:600;white-space:nowrap}
+.uraian-bobot-item input{width:50px;padding:4px 6px;border:1px solid #ccc;border-radius:5px;font-size:12px;text-align:center}
+.uraian-bobot-item input:focus{outline:none;border-color:#1d9e75}
+.bobot-total{font-size:12px;font-weight:700;padding:5px 12px;border-radius:8px;background:#e6f1fb;color:#185fa5;border:1px solid #b8d4f0}
+.bobot-total.ok{background:#e8faf3;color:#085041;border-color:#5dcaa5}
+.bobot-total.warn{background:#fcebeb;color:#a32d2d;border-color:#e24b4a}
+.koreksi-table-wrap{overflow-x:auto;border-radius:10px;border:1px solid #ddd;background:#fff}
+.koreksi-table{width:100%;border-collapse:collapse;font-size:12px}
+.koreksi-table thead tr{background:#f0f4f8}
+.koreksi-table th{padding:8px 7px;text-align:center;font-weight:700;font-size:11px;color:#555;border-bottom:1px solid #ddd;white-space:nowrap}
+.koreksi-table th.left{text-align:left}
+.koreksi-table td{padding:5px 6px;text-align:center;border-bottom:1px solid #eee}
+.koreksi-table td.left{text-align:left}
+.koreksi-table td input{width:100%;padding:3px 5px;border:1px solid #ddd;border-radius:5px;font-size:11px;text-align:center;background:#fff}
+.koreksi-table td input:focus{outline:none;border-color:#1d9e75;background:#f0fff8}
+.koreksi-table td input.name-input{text-align:left}
+.jwb-cell{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-width:200px}
+.jwb-inp{width:26px!important;padding:3px 2px!important;font-size:11px!important;text-transform:uppercase;font-weight:600}
+.jwb-inp.benar{background:#e8faf3!important;border-color:#5dcaa5!important;color:#085041!important}
+.jwb-inp.salah{background:#fcebeb!important;border-color:#e24b4a!important;color:#a32d2d!important}
+.skor-pg{color:#185fa5;font-weight:700}
+.skor-ur{color:#7c3aed;font-weight:700}
+.skor-total{font-weight:700;font-size:13px}
+.koreksi-info{font-size:11px;color:#888;margin-top:6px;line-height:1.8}
+.pg-count-info{font-size:12px;color:#0f6e56;font-weight:600;background:#e8faf3;border:1px solid #5dcaa5;padding:4px 12px;border-radius:8px}
+
+
+/* ===== PASTE COLUMN MODAL ===== */
+.col-hint{font-size:10px;color:#1d9e75;font-weight:600;display:block;letter-spacing:0.3px;margin-top:1px;cursor:pointer}
+th.clickable{cursor:pointer;position:relative;user-select:none}
+th.clickable:hover{background:#dff5ec;color:#085041}
+th.clickable::after{content:'📋';font-size:10px;position:absolute;top:3px;right:4px;opacity:0.5}
+
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:10000;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal-box{background:#fff;border-radius:14px;padding:24px;width:420px;max-width:94vw;box-shadow:0 8px 40px rgba(0,0,0,0.22)}
+.modal-box h2{font-size:15px;font-weight:700;color:#085041;margin-bottom:6px}
+.modal-box p{font-size:12px;color:#666;margin-bottom:10px;line-height:1.6}
+.modal-box textarea{width:100%;height:180px;border:1.5px solid #ccc;border-radius:8px;font-size:13px;padding:10px;resize:vertical;font-family:monospace}
+.modal-box textarea:focus{outline:none;border-color:#1d9e75}
+.modal-actions{display:flex;gap:8px;margin-top:12px;justify-content:flex-end}
+.modal-preview{font-size:11px;color:#0f6e56;margin-top:6px;font-weight:600}
+
+
+/* ===== PASTE KOREKSI ===== */
+.paste-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#f0fff8;border:1px solid #5dcaa5;border-radius:9px;padding:8px 12px;margin-bottom:10px}
+.paste-bar-label{font-size:11px;font-weight:700;color:#085041;white-space:nowrap;margin-right:2px}
+.pbtn{padding:5px 11px;border-radius:7px;border:1px solid #5dcaa5;font-size:11px;cursor:pointer;background:#fff;color:#0f6e56;font-weight:600;white-space:nowrap}
+.pbtn:hover{background:#e0faf0}
+.pbtn.purple{border-color:#7c3aed;color:#5b21b6}
+.pbtn.purple:hover{background:#f3eeff}
+.pbtn.orange{border-color:#ef9f27;color:#a06000;background:#fff}
+.pbtn.orange:hover{background:#fff8eb}
+.kh-paste{display:block;font-size:9px;color:#1d9e75;font-weight:600;cursor:pointer;margin-top:1px;letter-spacing:0.2px}
+th.kh-click{cursor:pointer}
+th.kh-click:hover{background:#dff5ec;color:#085041}
+
+/* Toast notification */
+#toast{position:fixed;bottom:28px;right:28px;background:#1d9e75;color:#fff;padding:12px 22px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;transition:opacity 0.3s;z-index:9999;pointer-events:none;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+#toast.show{opacity:1}
+#toast.error{background:#a32d2d}
+
+/* Save indicator */
+.save-indicator{font-size:11px;color:#888;margin-left:auto;display:flex;align-items:center;gap:4px}
+.save-dot{width:8px;height:8px;border-radius:50%;background:#ccc;display:inline-block}
+.save-dot.saved{background:#1d9e75}
+.save-dot.unsaved{background:#ef9f27;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.drive-link{color:#1a73e8;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body class="no-print-bg">
+<div id="toast"></div>
+<div class="app">
+  <div class="header">
+    <h1>&#128203; Administrasi Daftar Nilai Siswa</h1>
+    <p>SD — Tahun Pelajaran 2026/2027 &nbsp;|&nbsp; Kelas 1 s/d 6 &nbsp;|&nbsp; <span id="saveStatus" style="font-weight:600;">&#128190; Data tersimpan otomatis di browser</span></p>
+  </div>
+
+  <div class="tabs" id="classTabs">
+    <button class="tab active" onclick="switchClass(1)">Kelas 1</button>
+    <button class="tab" onclick="switchClass(2)">Kelas 2</button>
+    <button class="tab" onclick="switchClass(3)">Kelas 3</button>
+    <button class="tab" onclick="switchClass(4)">Kelas 4</button>
+    <button class="tab" onclick="switchClass('5a')">Kelas 5A</button>
+    <button class="tab" onclick="switchClass('5b')">Kelas 5B</button>
+    <button class="tab" onclick="switchClass(6)">Kelas 6</button>
+  </div>
+
+  <div class="view-tabs">
+    <button class="view-tab active" onclick="switchView('nilai')" id="vt-nilai">&#128203; Daftar Nilai</button>
+    <button class="view-tab" onclick="switchView('analisis')" id="vt-analisis">&#128202; Analisis UH</button>
+    <button class="view-tab" onclick="switchView('koreksi')" id="vt-koreksi">&#9989; Koreksi Soal</button>
+  </div>
+
+  <!-- DAFTAR NILAI -->
+  <div id="view-nilai">
+    <div class="meta-row">
+      <div class="meta-field"><label>Nama Sekolah</label><input type="text" id="namaSekolah" placeholder="SDN ..."></div>
+      <div class="meta-field"><label>Nama Kepala Sekolah</label><input type="text" id="namaKepsek" placeholder="Nama Kepala Sekolah"></div>
+      <div class="meta-field"><label>NIP Kepala Sekolah</label><input type="text" id="nipKepsek" placeholder="NIP Kepala Sekolah"></div>
+      <div class="meta-field"><label>NIP Wali Kelas/Guru</label><input type="text" id="nipWali" placeholder="NIP Wali Kelas/Guru"></div>
+      <div class="meta-field"><label>Wali Kelas</label><input type="text" id="waliKelas" placeholder="Nama Wali Kelas"></div>
+      <div class="meta-field"><label>Mata Pelajaran</label><input type="text" id="mataPelajaran" placeholder="Matematika..."></div>
+      <div class="meta-field"><label>Semester</label><select id="semester"><option value="1">1 (Ganjil)</option><option value="2">2 (Genap)</option></select></div>
+    </div>
+    <div class="kkm-row">
+      <label>KKM :</label>
+      <input type="number" id="kkmInput" value="70" min="0" max="100" onchange="recalcAll()">
+      <span style="font-size:12px;color:#888">— Bobot: UH 30% &nbsp;|&nbsp; UTS 30% &nbsp;|&nbsp; UAS 30% &nbsp;|&nbsp; Tugas 10%</span>
+    </div>
+    <div class="actions">
+      <button class="btn primary" onclick="addRow()">&#43; Tambah Siswa</button>
+      <button class="btn red" onclick="clearClass()">&#128465; Hapus Data Kelas</button>
+      <button class="btn blue" onclick="printNilai()">&#128438; Cetak Daftar Nilai</button>
+      <button class="btn" style="background:#eef2ff;color:#3730a3;border-color:#a5b4fc" onclick="copyNilaiAkhir()">&#128203; Copy Nilai Akhir</button>
+      <button class="btn orange" onclick="exportExcelKelas()">&#128196; Export Excel Kelas Ini</button>
+      <button class="btn purple" onclick="exportExcelSemua()">&#128197; Export Excel Semua Kelas</button>
+    </div>
+    <div class="actions" style="margin-top:-6px">
+      <button class="btn green" onclick="saveData()">&#128190; Simpan Data</button>
+      <button class="btn" style="background:#f0fff8;color:#0f6e56;border-color:#5dcaa5" onclick="loadData()">&#128257; Muat Ulang Data</button>
+      <button class="btn red" onclick="resetAllData()">&#128683; Reset Semua Data</button>
+      <span class="save-indicator"><span class="save-dot saved" id="saveDot"></span><span id="saveText">Tersimpan</span></span>
+    </div>
+    <div class="actions" style="margin-top:-6px">
+      <button class="btn" id="driveAuthBtn" style="background:#fff;color:#1a73e8;border-color:#1a73e8" onclick="gdriveAuth()">&#128279; Hubungkan Google Drive</button>
+      <button class="btn" id="driveSaveBtn" style="background:#e8f0fe;color:#1a73e8;border-color:#1a73e8;display:none" onclick="gdriveSave()">&#9729; Simpan ke Drive</button>
+      <button class="btn" id="driveLoadBtn" style="background:#e8f0fe;color:#1a73e8;border-color:#1a73e8;display:none" onclick="gdriveLoad()">&#11015; Muat dari Drive</button>
+      <span id="driveStatus" style="font-size:11px;color:#888;align-self:center"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="nilaiTable">
+        <thead>
+          <tr>
+            <th style="width:36px">No</th>
+            <th class="left clickable" style="min-width:150px" onclick="openModal('nama')" title="Klik untuk paste nama sekaligus">Nama Peserta Didik<span class="col-hint">▼ Klik paste</span></th>
+            <th class="clickable" style="width:90px" onclick="openModal('nis')" title="Klik untuk paste NIS sekaligus">NIS/NISN<span class="col-hint">▼ Klik paste</span></th>
+            <th class="clickable" style="width:72px" onclick="openModal('uh')" title="Klik untuk paste nilai UH sekaligus">UH<br><span style="font-weight:400;font-size:10px">(30%)</span><span class="col-hint">▼ Klik paste</span></th>
+            <th class="clickable" style="width:72px" onclick="openModal('uts')" title="Klik untuk paste nilai UTS sekaligus">UTS<br><span style="font-weight:400;font-size:10px">(30%)</span><span class="col-hint">▼ Klik paste</span></th>
+            <th class="clickable" style="width:72px" onclick="openModal('uas')" title="Klik untuk paste nilai UAS sekaligus">UAS<br><span style="font-weight:400;font-size:10px">(30%)</span><span class="col-hint">▼ Klik paste</span></th>
+            <th class="clickable" style="width:72px" onclick="openModal('tugas')" title="Klik untuk paste nilai Tugas sekaligus">Tugas<br><span style="font-weight:400;font-size:10px">(10%)</span><span class="col-hint">▼ Klik paste</span></th>
+            <th style="width:80px">Nilai Akhir</th>
+            <th style="width:72px">Predikat</th>
+            <th style="width:70px">Keterangan</th>
+          </tr>
+        </thead>
+        <tbody id="nilaiBody"></tbody>
+      </table>
+    </div>
+    <p class="legend">Predikat: <strong>A</strong> = 86–100 (Sangat Baik) &nbsp;|&nbsp; <strong>B</strong> = 73–85 (Baik) &nbsp;|&nbsp; <strong>C</strong> = 60–72 (Cukup) &nbsp;|&nbsp; <strong>D</strong> = &lt;60 (Perlu Bimbingan)</p>
+  </div>
+
+
+  <!-- KOREKSI SOAL -->
+  <div id="view-koreksi" style="display:none">
+
+    <div class="koreksi-panel">
+      <h3>&#128273; Kunci Jawaban Pilihan Ganda</h3>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap">
+        <div class="meta-field" style="flex:0 0 auto"><label>Jumlah Soal PG</label><input type="number" id="pgJumlah" value="20" min="1" max="60" style="width:80px;padding:6px 10px;border-radius:7px;border:1px solid #ccc;font-size:13px" oninput="renderKunciPG()"></div>
+        <span class="pg-count-info" id="pgCountInfo">20 soal PG siap dikoreksi</span>
+        <button class="btn orange" onclick="openKModal('kunci')" style="">&#128203; Paste Kunci Sekaligus</button>
+        <button class="btn primary" onclick="resetKunciPG()">&#128473; Reset Kunci</button>
+      </div>
+      <div class="kunci-wrap" id="kunciWrap"></div>
+      <p class="koreksi-info">Ketik satu per satu, <strong>atau klik "Paste Kunci Sekaligus"</strong> untuk paste semua kunci dari Excel/spreadsheet (A, B, C, D... satu per baris, atau "ABCDA" satu string).</p>
+    </div>
+
+    <div class="koreksi-panel">
+      <h3>&#128221; Bobot Nilai Soal Uraian (5 Soal)</h3>
+      <div class="uraian-bobot-wrap" id="uraianBobotWrap">
+        <div class="uraian-bobot-item"><label>Uraian 1</label><input type="number" id="bU1" value="10" min="0" max="100" oninput="updateBobotTotal()"> poin</div>
+        <div class="uraian-bobot-item"><label>Uraian 2</label><input type="number" id="bU2" value="10" min="0" max="100" oninput="updateBobotTotal()"> poin</div>
+        <div class="uraian-bobot-item"><label>Uraian 3</label><input type="number" id="bU3" value="10" min="0" max="100" oninput="updateBobotTotal()"> poin</div>
+        <div class="uraian-bobot-item"><label>Uraian 4</label><input type="number" id="bU4" value="10" min="0" max="100" oninput="updateBobotTotal()"> poin</div>
+        <div class="uraian-bobot-item"><label>Uraian 5</label><input type="number" id="bU5" value="10" min="0" max="100" oninput="updateBobotTotal()"> poin</div>
+        <span class="bobot-total ok" id="bobotTotal">Total Uraian: 50 poin</span>
+      </div>
+      <p class="koreksi-info" style="margin-top:8px">Ubah bobot setiap soal uraian. Nilai akhir dihitung dari Skor PG + Skor Uraian (skala 0-100).</p>
+    </div>
+
+    <div class="koreksi-panel">
+      <h3>&#128100; Lembar Koreksi Siswa</h3>
+      <div class="actions" style="margin-bottom:8px">
+        <button class="btn primary" onclick="addKoreksiRow()">&#43; Tambah Siswa</button>
+        <button class="btn green" onclick="koreksiOtomatis()">&#9989; Koreksi Otomatis Semua</button>
+        <button class="btn blue" onclick="printKoreksi()">&#128438; Cetak Hasil Koreksi</button>
+        <button class="btn red" onclick="clearKoreksi()">&#128465; Hapus Data Koreksi</button>
+      </div>
+      <!-- PASTE BAR KOREKSI -->
+      <div class="paste-bar">
+        <span class="paste-bar-label">&#128203; Paste Sekaligus:</span>
+        <button class="pbtn" onclick="openKModal('k_nama')">Nama Siswa</button>
+        <button class="pbtn" onclick="openKModal('k_nis')">NIS</button>
+        <button class="pbtn orange" onclick="openKModal('k_jawaban')">Jawaban PG (1 siswa)</button>
+        <span style="font-size:10px;color:#7c3aed;font-weight:700;margin-left:4px">Uraian:</span>
+        <button class="pbtn purple" onclick="openKModal('k_ur1')">Uraian 1</button>
+        <button class="pbtn purple" onclick="openKModal('k_ur2')">Uraian 2</button>
+        <button class="pbtn purple" onclick="openKModal('k_ur3')">Uraian 3</button>
+        <button class="pbtn purple" onclick="openKModal('k_ur4')">Uraian 4</button>
+        <button class="pbtn purple" onclick="openKModal('k_ur5')">Uraian 5</button>
+      </div>
+      <div class="koreksi-table-wrap"><table class="koreksi-table"><thead id="koreksiHead"></thead><tbody id="koreksiBody"></tbody></table></div>
+      <p class="koreksi-info">Isi jawaban siswa per soal. Skor PG dan Uraian dihitung otomatis setelah kunci diisi.</p>
+    </div>
+  </div>
+
+  <!-- ANALISIS UH -->
+  <div id="view-analisis" style="display:none">
+    <div class="section-title">&#128202; Analisis Hasil Ulangan Harian</div>
+    <div class="stats-row" id="statsRow"></div>
+    <div class="two-col">
+      <div class="box">
+        <h3>Distribusi Nilai</h3>
+        <table class="dist-table">
+          <thead><tr><th>Rentang Nilai</th><th>Frekuensi</th><th>%</th><th>Grafik</th></tr></thead>
+          <tbody id="distBody"></tbody>
+        </table>
+      </div>
+      <div>
+        <div class="box" style="margin-bottom:12px">
+          <h3>Ketuntasan Belajar</h3>
+          <table class="dist-table">
+            <thead><tr><th>Status</th><th>Jumlah</th><th>%</th></tr></thead>
+            <tbody id="tuntasBody"></tbody>
+          </table>
+        </div>
+        <div class="tl-box">
+          <h3>Tindak Lanjut</h3>
+          <div id="tindakLanjut"></div>
+        </div>
+      </div>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="barChart" role="img" aria-label="Grafik distribusi nilai siswa"></canvas>
+    </div>
+    <div class="actions">
+      <button class="btn blue" onclick="printAnalisis()">&#128438; Cetak Analisis UH</button>
+      <button class="btn orange" onclick="exportExcelAnalisis()">&#128196; Export Analisis ke Excel</button>
+    </div>
+  </div>
+
+<!-- PASTE COLUMN MODAL -->
+<div class="modal-overlay" id="pasteModal">
+  <div class="modal-box">
+    <h2 id="modalTitle">📋 Paste Data Kolom</h2>
+    <p id="modalDesc">Salin kolom dari Excel/Spreadsheet lalu paste di sini.<br>Satu data per baris. Baris kosong akan dilewati.</p>
+    <textarea id="modalTextarea" placeholder="Paste data di sini...
+Contoh:
+Andi
+Budi
+Citra
+..."></textarea>
+    <div class="modal-preview" id="modalPreview"></div>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal()">Batal</button>
+      <button class="btn primary" id="modalApplyBtn" onclick="applyPaste()">✅ Terapkan ke Tabel</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+var currentClass = 1;
+var currentView = 'nilai';
+var chartInstance = null;
+var STORAGE_KEY = 'nilaiApp_2026_2027';
+
+var classData = {};
+var CLASS_IDS=[1,2,3,4,'5a','5b',6];
+function clsLabel(c){return (''+c).toUpperCase();}
+function migrateClassData(parsed){
+  if(parsed && parsed['5'] && !parsed['5a']){
+    parsed['5a']=parsed['5'];
+    parsed['5b']={namaSekolah:'',waliKelas:'',mataPelajaran:'',semester:'1',kkm:70,rows:makeRows(20)};
+    delete parsed['5'];
+  }
+  for(var mi=0;mi<CLASS_IDS.length;mi++){
+    var id=CLASS_IDS[mi];
+    if(!parsed[id]) parsed[id]={namaSekolah:'',waliKelas:'',mataPelajaran:'',semester:'1',kkm:70,rows:makeRows(20)};
+  }
+  return parsed;
+}
+for(var ci=0;ci<CLASS_IDS.length;ci++){
+  var i=CLASS_IDS[ci];
+  classData[i] = {
+    namaSekolah:'',waliKelas:'',mataPelajaran:'',semester:'1',kkm:70,
+    rows: makeRows(20)
+  };
+}
+
+/* ===== STORAGE ===== */
+function saveData(){
+  saveMetaFromDOM();
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(classData));
+    showToast('&#128190; Data berhasil disimpan!');
+    setSaveDot(true);
+  }catch(e){
+    showToast('&#10060; Gagal menyimpan: '+e.message, true);
+  }
+}
+
+function loadData(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(!raw){ showToast('&#9888; Belum ada data tersimpan.', true); return; }
+    var parsed=JSON.parse(raw);
+    classData=migrateClassData(parsed);
+    renderTable();
+    if(currentView==='analisis') renderAnalisis();
+    showToast('&#128257; Data berhasil dimuat!');
+    setSaveDot(true);
+  }catch(e){
+    showToast('&#10060; Gagal memuat: '+e.message, true);
+  }
+}
+
+function resetAllData(){
+  if(!confirm('Reset SEMUA data semua kelas? Tindakan ini tidak bisa dibatalkan.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  for(var ri=0;ri<CLASS_IDS.length;ri++){
+    var i=CLASS_IDS[ri];
+    classData[i]={namaSekolah:'',waliKelas:'',mataPelajaran:'',semester:'1',kkm:70,rows:makeRows(20)};
+  }
+  renderTable();
+  showToast('&#128683; Semua data telah direset.', true);
+  setSaveDot(false);
+}
+
+function autoSave(){
+  saveMetaFromDOM();
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(classData));
+    setSaveDot(true);
+  }catch(e){}
+}
+
+function setSaveDot(saved){
+  var dot=document.getElementById('saveDot');
+  var txt=document.getElementById('saveText');
+  if(saved){ dot.className='save-dot saved'; txt.textContent='Tersimpan'; }
+  else { dot.className='save-dot unsaved'; txt.textContent='Belum tersimpan'; }
+}
+
+function showToast(msg, isError){
+  var t=document.getElementById('toast');
+  t.innerHTML=msg;
+  t.className='show'+(isError?' error':'');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(function(){t.className='';},2800);
+}
+
+/* ===== INIT: muat data dari localStorage ===== */
+(function(){
+  try{
+    var raw=localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      var parsed=JSON.parse(raw);
+      classData=migrateClassData(parsed);
+    }
+  }catch(e){}
+})();
+
+/* ===== EXCEL EXPORT ===== */
+function buildSheetData(cls){
+  var data=classData[cls];
+  var kkm=parseInt(data.kkm)||70;
+  var rows=data.rows.filter(function(r){return r.nama;});
+
+  var info=[
+    ['Nama Sekolah', data.namaSekolah||''],
+    ['Wali Kelas', data.waliKelas||''],
+    ['Mata Pelajaran', data.mataPelajaran||''],
+    ['Semester', 'Semester '+(data.semester||'1')],
+    ['KKM', kkm],
+    ['Tahun Pelajaran', '2026/2027'],
+    []
+  ];
+
+  var header=['No','Nama Peserta Didik','NIS/NISN','UH (30%)','UTS (30%)','UAS (30%)','Tugas (10%)','Nilai Akhir','Predikat','Keterangan'];
+  var dataRows=rows.map(function(r,i){
+    var na=calcNilai(r.uh,r.uts,r.uas,r.tugas);
+    var pred=getPredikat(na);
+    var ket=getKet(na,kkm);
+    return [i+1, r.nama, r.nis||'', r.uh!==''?parseFloat(r.uh):'', r.uts!==''?parseFloat(r.uts):'', r.uas!==''?parseFloat(r.uas):'', r.tugas!==''?parseFloat(r.tugas):'', na!==''?na:'', pred, ket];
+  });
+
+  // Ringkasan
+  var vals=rows.map(function(r){return calcNilai(r.uh,r.uts,r.uas,r.tugas);}).filter(function(v){return v!=='';});
+  var total=vals.length;
+  var tuntas=vals.filter(function(v){return v>=kkm;}).length;
+  var rata=total?Math.round(vals.reduce(function(a,b){return a+b;},0)/total*10)/10:0;
+  var max=total?Math.max.apply(null,vals):'-';
+  var min=total?Math.min.apply(null,vals):'-';
+
+  var summary=[
+    [],
+    ['RINGKASAN'],
+    ['Jumlah Siswa Dinilai', total],
+    ['Nilai Rata-rata', rata],
+    ['Nilai Tertinggi', max],
+    ['Nilai Terendah', min],
+    ['Jumlah Tuntas', tuntas],
+    ['Jumlah Belum Tuntas', total-tuntas],
+    ['Persentase Ketuntasan', total?(Math.round(tuntas/total*100)+'%'):'0%']
+  ];
+
+  var allRows=info.concat([header]).concat(dataRows).concat(summary);
+  return allRows;
+}
+
+function exportExcelKelas(){
+  saveMetaFromDOM();
+  var wb=XLSX.utils.book_new();
+  var sheetData=buildSheetData(currentClass);
+  var ws=XLSX.utils.aoa_to_sheet(sheetData);
+
+  // Styling kolom lebar
+  ws['!cols']=[{wch:5},{wch:28},{wch:14},{wch:10},{wch:10},{wch:10},{wch:10},{wch:12},{wch:10},{wch:14}];
+
+  XLSX.utils.book_append_sheet(wb, ws, 'Kelas '+clsLabel(currentClass));
+  var fname='Daftar_Nilai_Kelas'+clsLabel(currentClass)+'_2026-2027.xlsx';
+  XLSX.writeFile(wb, fname);
+  showToast('&#128196; Export Excel Kelas '+clsLabel(currentClass)+' selesai!');
+}
+
+function exportExcelSemua(){
+  saveMetaFromDOM();
+  var wb=XLSX.utils.book_new();
+  for(var ki=0;ki<CLASS_IDS.length;ki++){
+    var k=CLASS_IDS[ki];
+    var sheetData=buildSheetData(k);
+    var ws=XLSX.utils.aoa_to_sheet(sheetData);
+    ws['!cols']=[{wch:5},{wch:28},{wch:14},{wch:10},{wch:10},{wch:10},{wch:10},{wch:12},{wch:10},{wch:14}];
+    XLSX.utils.book_append_sheet(wb, ws, 'Kelas '+clsLabel(k));
+  }
+
+  // Sheet rekap semua kelas
+  var rekapRows=[['REKAP NILAI SEMUA KELAS — 2026/2027'],[]];
+  rekapRows.push(['Kelas','Mata Pelajaran','Wali Kelas','KKM','Jumlah Siswa','Rata-rata','Tertinggi','Terendah','Tuntas','Belum Tuntas','% Tuntas']);
+  for(var ki2=0;ki2<CLASS_IDS.length;ki2++){
+    var k=CLASS_IDS[ki2];
+    var d=classData[k];
+    var kkm=parseInt(d.kkm)||70;
+    var rows=d.rows.filter(function(r){return r.nama;});
+    var vals=rows.map(function(r){return calcNilai(r.uh,r.uts,r.uas,r.tugas);}).filter(function(v){return v!=='';});
+    var tot=vals.length;
+    var tnts=vals.filter(function(v){return v>=kkm;}).length;
+    var rata=tot?Math.round(vals.reduce(function(a,b){return a+b;},0)/tot*10)/10:0;
+    var maks=tot?Math.max.apply(null,vals):'-';
+    var minn=tot?Math.min.apply(null,vals):'-';
+    rekapRows.push(['Kelas '+clsLabel(k), d.mataPelajaran||'-', d.waliKelas||'-', kkm, tot, rata, maks, minn, tnts, tot-tnts, tot?(Math.round(tnts/tot*100)+'%'):'0%']);
+  }
+  var wsRekap=XLSX.utils.aoa_to_sheet(rekapRows);
+  wsRekap['!cols']=[{wch:8},{wch:18},{wch:20},{wch:6},{wch:14},{wch:10},{wch:10},{wch:10},{wch:8},{wch:14},{wch:10}];
+  XLSX.utils.book_append_sheet(wb, wsRekap, 'Rekap Semua Kelas');
+
+  XLSX.writeFile(wb, 'Daftar_Nilai_Semua_Kelas_2026-2027.xlsx');
+  showToast('&#128197; Export Excel semua kelas selesai!');
+}
+
+function exportExcelAnalisis(){
+  saveMetaFromDOM();
+  var data=classData[currentClass];
+  var kkm=data.kkm||70;
+  var arr=getNilaiArray();
+  var total=arr.length;
+  var vals=arr.map(function(r){return r.na;});
+  var tuntas=vals.filter(function(v){return v>=kkm;}).length;
+  var belum=total-tuntas;
+  var rata=total?Math.round(vals.reduce(function(a,b){return a+b;},0)/total*10)/10:0;
+  var max=total?Math.max.apply(null,vals):'-';
+  var min=total?Math.min.apply(null,vals):'-';
+  var tPct=total?Math.round(tuntas/total*100):0;
+  var ranges=[{l:90,h:100,label:'90 – 100'},{l:80,h:89,label:'80 – 89'},{l:70,h:79,label:'70 – 79'},{l:60,h:69,label:'60 – 69'},{l:0,h:59,label:'< 60'}];
+  var counts=ranges.map(function(r){return vals.filter(function(v){return v>=r.l&&v<=r.h;}).length;});
+  var remedial=arr.filter(function(r){return r.na<kkm;}).map(function(r){return r.nama;});
+  var pengayaan=arr.filter(function(r){return r.na>=86;}).map(function(r){return r.nama;});
+
+  var rows=[
+    ['ANALISIS HASIL ULANGAN HARIAN'],
+    ['Sekolah', data.namaSekolah||''], ['Kelas', clsLabel(currentClass)], ['Mata Pelajaran', data.mataPelajaran||''],
+    ['Semester', data.semester], ['KKM', kkm], ['Tahun Pelajaran', '2026/2027'], [],
+    ['STATISTIK'], ['Jumlah Peserta', total], ['Rata-rata', rata], ['Nilai Tertinggi', max],
+    ['Nilai Terendah', min], ['Tuntas', tuntas], ['Belum Tuntas', belum], ['% Ketuntasan', tPct+'%'], [],
+    ['DISTRIBUSI FREKUENSI'], ['Rentang Nilai', 'Frekuensi', 'Persentase']
+  ];
+  ranges.forEach(function(r,i){
+    rows.push([r.label, counts[i], total?(Math.round(counts[i]/total*100)+'%'):'0%']);
+  });
+  rows.push([], ['TINDAK LANJUT'],
+    ['Remedial ('+remedial.length+' siswa)', remedial.join(', ')||'—'],
+    ['Pengayaan ('+pengayaan.length+' siswa)', pengayaan.join(', ')||'—']
+  );
+
+  var wb=XLSX.utils.book_new();
+  var ws=XLSX.utils.aoa_to_sheet(rows);
+  ws['!cols']=[{wch:28},{wch:40},{wch:12}];
+  XLSX.utils.book_append_sheet(wb, ws, 'Analisis UH');
+  XLSX.writeFile(wb, 'Analisis_UH_Kelas'+clsLabel(currentClass)+'_2026-2027.xlsx');
+  showToast('&#128196; Export Analisis UH selesai!');
+}
+
+/* ===== CORE FUNCTIONS ===== */
+function makeRows(n){
+  var arr=[];
+  for(var j=0;j<n;j++) arr.push({nama:'',nis:'',uh:'',uts:'',uas:'',tugas:''});
+  return arr;
+}
+
+function calcNilai(uh,uts,uas,tugas){
+  var a=parseFloat(uh)||0,b=parseFloat(uts)||0,c=parseFloat(uas)||0,d=parseFloat(tugas)||0;
+  if(!uh&&!uts&&!uas&&!tugas) return '';
+  return Math.round(a*0.3+b*0.3+c*0.3+d*0.1);
+}
+
+function getPredikat(n){
+  if(n===''||isNaN(n)) return '';
+  if(n>=86) return 'A';
+  if(n>=73) return 'B';
+  if(n>=60) return 'C';
+  return 'D';
+}
+
+function getPClass(p){
+  if(!p) return '';
+  return 'predikat p-'+p.toLowerCase();
+}
+
+function getKet(n,kkm){
+  if(n===''||isNaN(n)) return '';
+  return n>=kkm?'Tuntas':'Belum Tuntas';
+}
+
+function renderTable(){
+  var data=classData[currentClass];
+  var kkm=parseInt(data.kkm)||70;
+  document.getElementById('kkmInput').value=kkm;
+  document.getElementById('namaSekolah').value=data.namaSekolah||'';
+  document.getElementById('namaKepsek').value=data.namaKepsek||'';
+  document.getElementById('nipKepsek').value=data.nipKepsek||'';
+  document.getElementById('nipWali').value=data.nipWali||'';
+  document.getElementById('waliKelas').value=data.waliKelas||'';
+  document.getElementById('mataPelajaran').value=data.mataPelajaran||'';
+  document.getElementById('semester').value=data.semester||'1';
+
+  var tbody=document.getElementById('nilaiBody');
+  tbody.innerHTML='';
+  data.rows.forEach(function(r,i){
+    var na=calcNilai(r.uh,r.uts,r.uas,r.tugas);
+    var pred=getPredikat(na);
+    var ket=getKet(na,kkm);
+    var tr=document.createElement('tr');
+    var ketClass=ket==='Tuntas'?'tuntas':ket==='Belum Tuntas'?'belum':'';
+    tr.innerHTML=
+      '<td>'+(i+1)+'</td>'+
+      '<td class="left"><input class="name-input" type="text" value="'+escHtml(r.nama)+'" placeholder="Nama siswa..." data-i="'+i+'" data-f="nama"></td>'+
+      '<td><input type="text" value="'+escHtml(r.nis)+'" placeholder="NIS" data-i="'+i+'" data-f="nis"></td>'+
+      '<td><input type="number" min="0" max="100" value="'+escHtml(r.uh)+'" placeholder="0-100" data-i="'+i+'" data-f="uh"></td>'+
+      '<td><input type="number" min="0" max="100" value="'+escHtml(r.uts)+'" placeholder="0-100" data-i="'+i+'" data-f="uts"></td>'+
+      '<td><input type="number" min="0" max="100" value="'+escHtml(r.uas)+'" placeholder="0-100" data-i="'+i+'" data-f="uas"></td>'+
+      '<td><input type="number" min="0" max="100" value="'+escHtml(r.tugas)+'" placeholder="0-100" data-i="'+i+'" data-f="tugas"></td>'+
+      '<td class="nilai-akhir">'+(na!==''?na:'-')+'</td>'+
+      '<td>'+(pred?'<span class="'+getPClass(pred)+'">'+pred+'</span>':'-')+'</td>'+
+      '<td class="'+ketClass+'">'+(ket||'-')+'</td>';
+    tbody.appendChild(tr);
+  });
+
+  tbody.querySelectorAll('input').forEach(function(inp){
+    inp.addEventListener('change',function(){
+      var idx=parseInt(this.getAttribute('data-i'));
+      var field=this.getAttribute('data-f');
+      classData[currentClass].rows[idx][field]=this.value;
+      autoSave();
+      recalcAll();
+    });
+  });
+}
+
+function escHtml(v){
+  if(!v) return '';
+  return String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function saveMetaFromDOM(){
+  classData[currentClass].namaSekolah=document.getElementById('namaSekolah').value;
+  classData[currentClass].namaKepsek=document.getElementById('namaKepsek').value;
+  classData[currentClass].nipKepsek=document.getElementById('nipKepsek').value;
+  classData[currentClass].nipWali=document.getElementById('nipWali').value;
+  classData[currentClass].waliKelas=document.getElementById('waliKelas').value;
+  classData[currentClass].mataPelajaran=document.getElementById('mataPelajaran').value;
+  classData[currentClass].semester=document.getElementById('semester').value;
+  classData[currentClass].kkm=parseInt(document.getElementById('kkmInput').value)||70;
+}
+
+function recalcAll(){
+  saveMetaFromDOM();
+  renderTable();
+  if(currentView==='analisis') renderAnalisis();
+}
+
+function switchClass(n){
+  saveMetaFromDOM();
+  autoSave();
+  currentClass=n;
+  document.querySelectorAll('.tab').forEach(function(t,i){t.classList.toggle('active',CLASS_IDS[i]===n);});
+  if(currentView==='nilai') renderTable();
+  else renderAnalisis();
+}
+
+function switchView(v){
+  currentView=v;
+  document.getElementById('view-nilai').style.display=v==='nilai'?'':'none';
+  document.getElementById('view-analisis').style.display=v==='analisis'?'':'none';
+  document.getElementById('view-koreksi').style.display=v==='koreksi'?'':'none';
+  document.getElementById('vt-nilai').classList.toggle('active',v==='nilai');
+  document.getElementById('vt-analisis').classList.toggle('active',v==='analisis');
+  document.getElementById('vt-koreksi').classList.toggle('active',v==='koreksi');
+  if(v==='nilai') renderTable();
+  else if(v==='analisis') renderAnalisis();
+  else if(v==='koreksi') renderKoreksiTable();
+}
+
+function addRow(){
+  classData[currentClass].rows.push({nama:'',nis:'',uh:'',uts:'',uas:'',tugas:''});
+  renderTable();
+}
+
+function clearClass(){
+  if(!confirm('Hapus semua data nilai kelas '+clsLabel(currentClass)+'?')) return;
+  classData[currentClass].rows=makeRows(20);
+  autoSave();
+  renderTable();
+}
+
+function getNilaiArray(){
+  var kkm=classData[currentClass].kkm||70;
+  return classData[currentClass].rows
+    .filter(function(r){return r.nama;})
+    .map(function(r){return {nama:r.nama,na:calcNilai(r.uh,r.uts,r.uas,r.tugas)};})
+    .filter(function(r){return r.na!=='';});
+}
+
+function renderAnalisis(){
+  var arr=getNilaiArray();
+  var kkm=classData[currentClass].kkm||70;
+  var total=arr.length;
+  var vals=arr.map(function(r){return r.na;});
+  var tuntas=vals.filter(function(v){return v>=kkm;}).length;
+  var belum=total-tuntas;
+  var rata=total?Math.round(vals.reduce(function(a,b){return a+b;},0)/total):0;
+  var max=total?Math.max.apply(null,vals):0;
+  var min=total?Math.min.apply(null,vals):0;
+  var tPct=total?Math.round(tuntas/total*100):0;
+
+  document.getElementById('statsRow').innerHTML=
+    '<div class="stat-card"><div class="stat-label">Peserta</div><div class="stat-val">'+total+'</div></div>'+
+    '<div class="stat-card"><div class="stat-label">Rata-rata</div><div class="stat-val blue">'+rata+'</div></div>'+
+    '<div class="stat-card"><div class="stat-label">Nilai Tertinggi</div><div class="stat-val green">'+(max||'-')+'</div></div>'+
+    '<div class="stat-card"><div class="stat-label">Nilai Terendah</div><div class="stat-val red">'+(min||'-')+'</div></div>'+
+    '<div class="stat-card"><div class="stat-label">KKM</div><div class="stat-val">'+(classData[currentClass].kkm||70)+'</div></div>'+
+    '<div class="stat-card"><div class="stat-label">% Tuntas</div><div class="stat-val green">'+tPct+'%</div></div>';
+
+  var ranges=[{l:90,h:100,label:'90 – 100'},{l:80,h:89,label:'80 – 89'},{l:70,h:79,label:'70 – 79'},{l:60,h:69,label:'60 – 69'},{l:0,h:59,label:'< 60'}];
+  var distBody=document.getElementById('distBody');
+  distBody.innerHTML='';
+  var counts=ranges.map(function(r){return vals.filter(function(v){return v>=r.l&&v<=r.h;}).length;});
+  ranges.forEach(function(r,i){
+    var pct=total?Math.round(counts[i]/total*100):0;
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td>'+r.label+'</td><td>'+counts[i]+'</td><td>'+pct+'%</td>'+
+      '<td><div class="bar-wrap"><div class="bar-fill" style="width:'+pct+'%"></div></div></td>';
+    distBody.appendChild(tr);
+  });
+
+  document.getElementById('tuntasBody').innerHTML=
+    '<tr><td style="color:#0f6e56;font-weight:700">Tuntas (&ge;'+kkm+')</td><td>'+tuntas+'</td><td>'+tPct+'%</td></tr>'+
+    '<tr><td style="color:#a32d2d;font-weight:700">Belum Tuntas</td><td>'+belum+'</td><td>'+(100-tPct)+'%</td></tr>'+
+    '<tr style="font-weight:700;background:#f5f7fa"><td>Total</td><td>'+total+'</td><td>100%</td></tr>';
+
+  var remedial=arr.filter(function(r){return r.na<kkm;}).map(function(r){return r.nama;});
+  var pengayaan=arr.filter(function(r){return r.na>=86;}).map(function(r){return r.nama;});
+  document.getElementById('tindakLanjut').innerHTML=
+    '<div class="tl-item"><div class="tl-label r">Remedial ('+remedial.length+' siswa):</div>'+
+    (remedial.length?remedial.join(', '):'—')+'</div>'+
+    '<div class="tl-item"><div class="tl-label p">Pengayaan ('+pengayaan.length+' siswa):</div>'+
+    (pengayaan.length?pengayaan.join(', '):'—')+'</div>';
+
+  if(chartInstance){chartInstance.destroy();chartInstance=null;}
+  chartInstance=new Chart(document.getElementById('barChart'),{
+    type:'bar',
+    data:{
+      labels:ranges.map(function(r){return r.label;}),
+      datasets:[{label:'Jumlah Siswa',data:counts,
+        backgroundColor:['#1d9e75','#378add','#5dcaa5','#ef9f27','#e24b4a'],
+        borderRadius:5}]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{display:false}},
+      scales:{y:{beginAtZero:true,ticks:{stepSize:1}},x:{grid:{display:false}}}
+    }
+  });
+}
+
+/* ===== COPY NILAI AKHIR ===== */
+function copyNilaiAkhir(){
+  saveMetaFromDOM();
+  var data=classData[currentClass];
+  var rows=data.rows.filter(function(r){return r.nama;});
+  if(!rows.length){ showToast('Tidak ada data siswa',true); return; }
+  var lines=rows.map(function(r){
+    var na=calcNilai(r.uh,r.uts,r.uas,r.tugas);
+    return na!==''?na:'';
+  });
+  var text=lines.join('\n');
+  function done(ok){
+    showToast(ok?'Nilai Akhir berhasil disalin ('+lines.length+' siswa)':'Gagal menyalin', !ok);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){done(true);}, function(){fallbackCopy(text,done);});
+  } else {
+    fallbackCopy(text,done);
+  }
+}
+function fallbackCopy(text,cb){
+  var ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.left='-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  var ok=false;
+  try{ ok=document.execCommand('copy'); }catch(e){}
+  document.body.removeChild(ta);
+  cb(ok);
+}
+
+/* ===== PRINT NILAI ===== */
+function printNilai(){
+  saveMetaFromDOM();
+  var data=classData[currentClass];
+  var kkm=data.kkm||70;
+  var rows=data.rows.filter(function(r){return r.nama;});
+  var trs='';
+  rows.forEach(function(r,i){
+    var na=calcNilai(r.uh,r.uts,r.uas,r.tugas);
+    var pred=getPredikat(na);
+    var ket=getKet(na,kkm);
+    trs+='<tr>'+
+      '<td>'+(i+1)+'</td><td class="left">'+escHtml(r.nama)+'</td><td>'+escHtml(r.nis)+'</td>'+
+      '<td>'+(r.uh||'')+'</td><td>'+(r.uts||'')+'</td><td>'+(r.uas||'')+'</td><td>'+(r.tugas||'')+'</td>'+
+      '<td><strong>'+(na!==''?na:'')+'</strong></td><td>'+pred+'</td>'+
+      '<td style="color:'+(ket==='Tuntas'?'#0a5c37':ket==='Belum Tuntas'?'#a32d2d':'#555')+'">'+ket+'</td>'+
+      '</tr>';
+  });
+  openPrintWindow(
+    'Daftar Nilai Kelas '+clsLabel(currentClass),
+    '<h2>DAFTAR NILAI PESERTA DIDIK</h2>'+
+    '<p class="sub">'+escHtml(data.namaSekolah||'SD ..................')+
+    ' &nbsp;|&nbsp; Kelas '+clsLabel(currentClass)+
+    ' &nbsp;|&nbsp; Mata Pelajaran: '+escHtml(data.mataPelajaran||'..................')+
+    ' &nbsp;|&nbsp; Semester: '+data.semester+
+    ' &nbsp;|&nbsp; Tahun Pelajaran: 2026/2027'+
+    ' &nbsp;|&nbsp; KKM: '+kkm+'</p>'+
+    '<table>'+
+    '<thead><tr><th>No</th><th class="left">Nama Peserta Didik</th><th>NIS/NISN</th>'+
+    '<th>UH<br>(30%)</th><th>UTS<br>(30%)</th><th>UAS<br>(30%)</th><th>Tugas<br>(10%)</th>'+
+    '<th>Nilai Akhir</th><th>Predikat</th><th>Keterangan</th></tr></thead>'+
+    '<tbody>'+trs+'</tbody></table>'+
+    '<p class="legend">Predikat: A = 86-100 (Sangat Baik) &nbsp;|&nbsp; B = 73-85 (Baik) &nbsp;|&nbsp; C = 60-72 (Cukup) &nbsp;|&nbsp; D = &lt;60 (Perlu Bimbingan)</p>'+
+    '<div class="footer">'+
+    '<div>Mengetahui,<br>Kepala Sekolah<br><br><br><br><br>( '+escHtml(data.namaKepsek||'............................')+' )<br>NIP. '+escHtml(data.nipKepsek||'..........................')+'</div>'+
+    '<div></div>'+
+    '<div>Wali Kelas<br><br><br><br><br><br>( '+escHtml(data.waliKelas||'.....................')+' )<br>NIP. '+escHtml(data.nipWali||'..........................')+'</div>'+
+    '</div>'
+  );
+}
+
+/* ===== PRINT ANALISIS ===== */
+function printAnalisis(){
+  saveMetaFromDOM();
+  var data=classData[currentClass];
+  var kkm=data.kkm||70;
+  var arr=getNilaiArray();
+  var total=arr.length;
+  var vals=arr.map(function(r){return r.na;});
+  var tuntas=vals.filter(function(v){return v>=kkm;}).length;
+  var belum=total-tuntas;
+  var rata=total?Math.round(vals.reduce(function(a,b){return a+b;},0)/total):0;
+  var max=total?Math.max.apply(null,vals):0;
+  var min=total?Math.min.apply(null,vals):0;
+  var tPct=total?Math.round(tuntas/total*100):0;
+  var ranges=[{l:90,h:100,label:'90 – 100'},{l:80,h:89,label:'80 – 89'},{l:70,h:79,label:'70 – 79'},{l:60,h:69,label:'60 – 69'},{l:0,h:59,label:'< 60'}];
+  var counts=ranges.map(function(r){return vals.filter(function(v){return v>=r.l&&v<=r.h;}).length;});
+  var distRows='';
+  ranges.forEach(function(r,i){
+    var pct=total?Math.round(counts[i]/total*100):0;
+    distRows+='<tr><td>'+r.label+'</td><td>'+counts[i]+'</td><td>'+pct+'%</td></tr>';
+  });
+  var remedial=arr.filter(function(r){return r.na<kkm;}).map(function(r){return r.nama;});
+  var pengayaan=arr.filter(function(r){return r.na>=86;}).map(function(r){return r.nama;});
+
+  openPrintWindow(
+    'Analisis UH Kelas '+clsLabel(currentClass),
+    '<h2>ANALISIS HASIL ULANGAN HARIAN</h2>'+
+    '<p class="sub">'+escHtml(data.namaSekolah||'SD ..................')+
+    ' &nbsp;|&nbsp; Kelas '+clsLabel(currentClass)+
+    ' &nbsp;|&nbsp; Mata Pelajaran: '+escHtml(data.mataPelajaran||'..................')+
+    ' &nbsp;|&nbsp; Semester: '+data.semester+
+    ' &nbsp;|&nbsp; Tahun Pelajaran: 2026/2027'+
+    ' &nbsp;|&nbsp; KKM: '+kkm+'</p>'+
+    '<div class="stat-row">'+
+    '<div class="stat"><div class="stat-n">'+total+'</div><div class="stat-l">Peserta</div></div>'+
+    '<div class="stat"><div class="stat-n">'+rata+'</div><div class="stat-l">Rata-rata</div></div>'+
+    '<div class="stat"><div class="stat-n green">'+(max||'-')+'</div><div class="stat-l">Tertinggi</div></div>'+
+    '<div class="stat"><div class="stat-n red">'+(min||'-')+'</div><div class="stat-l">Terendah</div></div>'+
+    '<div class="stat"><div class="stat-n green">'+tuntas+'</div><div class="stat-l">Tuntas</div></div>'+
+    '<div class="stat"><div class="stat-n red">'+belum+'</div><div class="stat-l">Belum Tuntas</div></div>'+
+    '<div class="stat"><div class="stat-n blue">'+tPct+'%</div><div class="stat-l">% Ketuntasan</div></div>'+
+    '</div>'+
+    '<div class="two-col">'+
+    '<div><h3>Distribusi Frekuensi Nilai</h3>'+
+    '<table><thead><tr><th>Rentang Nilai</th><th>Frekuensi</th><th>%</th></tr></thead><tbody>'+distRows+'</tbody></table></div>'+
+    '<div><h3>Ketuntasan Belajar</h3>'+
+    '<table><thead><tr><th>Status</th><th>Jumlah</th><th>%</th></tr></thead><tbody>'+
+    '<tr><td style="color:#0a5c37;font-weight:700">Tuntas (&ge;'+kkm+')</td><td>'+tuntas+'</td><td>'+tPct+'%</td></tr>'+
+    '<tr><td style="color:#a32d2d;font-weight:700">Belum Tuntas</td><td>'+belum+'</td><td>'+(100-tPct)+'%</td></tr>'+
+    '<tr style="font-weight:700"><td>Total</td><td>'+total+'</td><td>100%</td></tr>'+
+    '</tbody></table></div></div>'+
+    '<div class="tl-section">'+
+    '<h3>Tindak Lanjut</h3>'+
+    '<p><strong style="color:#a32d2d">Remedial ('+remedial.length+' siswa):</strong> '+(remedial.length?remedial.join(', '):'—')+'</p>'+
+    '<p style="margin-top:6px"><strong style="color:#0a5c37">Pengayaan ('+pengayaan.length+' siswa):</strong> '+(pengayaan.length?pengayaan.join(', '):'—')+'</p>'+
+    '</div>'+
+    '<div class="footer">'+
+    '<div>Mengetahui,<br>Kepala Sekolah<br><br><br><br><br>( '+escHtml(data.namaKepsek||'............................')+' )<br>NIP. '+escHtml(data.nipKepsek||'..........................')+'</div>'+
+    '<div></div>'+
+    '<div>Guru Mata Pelajaran<br><br><br><br><br><br>( '+escHtml(data.waliKelas||'.....................')+' )<br>NIP. '+escHtml(data.nipWali||'..........................')+'</div>'+
+    '</div>'
+  );
+}
+
+function openPrintWindow(title,body){
+  var w=window.open('','_print_'+Date.now(),'width=960,height=750');
+  w.document.write('<!DOCTYPE html><html><head><title>'+title+'</title><style>'+
+    'body{font-family:Arial,sans-serif;font-size:12px;padding:24px;color:#000;background:#fff}'+
+    'h2{text-align:center;margin-bottom:6px;font-size:17px;letter-spacing:0.5px}'+
+    '.sub{text-align:center;font-size:11px;margin-bottom:16px;color:#444;line-height:1.8}'+
+    'table{width:100%;border-collapse:collapse;margin-bottom:10px}'+
+    'th,td{border:1px solid #aaa;padding:5px 7px;text-align:center;font-size:11px}'+
+    'th{background:#f0f0f0;font-weight:700}'+
+    'td.left,th.left{text-align:left}'+
+    '.legend{font-size:10px;color:#555;margin-top:6px;line-height:1.8}'+
+    '.stat-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap;padding:10px;border:1px solid #ccc;border-radius:6px}'+
+    '.stat{text-align:center;min-width:70px;flex:1}'+
+    '.stat-n{font-size:20px;font-weight:700;color:#222}'+
+    '.stat-n.green{color:#0a5c37}.stat-n.red{color:#a32d2d}.stat-n.blue{color:#185fa5}'+
+    '.stat-l{font-size:10px;color:#666;margin-top:2px}'+
+    '.two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:12px}'+
+    '.two-col h3,.tl-section h3{font-size:12px;font-weight:700;margin-bottom:6px;border-bottom:1px solid #ddd;padding-bottom:4px}'+
+    '.tl-section{border:1px solid #ccc;border-radius:6px;padding:10px;margin-bottom:14px;font-size:12px;line-height:1.8}'+
+    '.footer{display:flex;justify-content:space-between;margin-top:20px}'+
+    '.footer div{text-align:center;width:220px;font-size:12px}'+
+    '@media print{body{margin:0;padding:12px}}'+
+    '</style></head><body>'+body+
+    '<script>window.onload=function(){window.print();}<\/script></body></html>');
+  w.document.close();
+}
+
+document.getElementById('namaSekolah').addEventListener('input',function(){saveMetaFromDOM();autoSave();});
+document.getElementById('namaKepsek').addEventListener('input',function(){saveMetaFromDOM();autoSave();});
+document.getElementById('nipKepsek').addEventListener('input',function(){saveMetaFromDOM();autoSave();});
+document.getElementById('nipWali').addEventListener('input',function(){saveMetaFromDOM();autoSave();});
+document.getElementById('waliKelas').addEventListener('input',function(){saveMetaFromDOM();autoSave();});
+document.getElementById('mataPelajaran').addEventListener('input',function(){saveMetaFromDOM();autoSave();});
+document.getElementById('semester').addEventListener('change',function(){saveMetaFromDOM();autoSave();});
+
+/* ===== KOREKSI SOAL ===== */
+var koreksiData = {
+  kunci: [],
+  siswa: [],
+  pgJumlah: 20
+};
+
+// Load koreksi data from localStorage
+(function(){
+  try{
+    var raw = localStorage.getItem('koreksiApp_2026_2027');
+    if(raw){ koreksiData = JSON.parse(raw); }
+  }catch(e){}
+})();
+
+function saveKoreksi(){
+  try{ localStorage.setItem('koreksiApp_2026_2027', JSON.stringify(koreksiData)); }catch(e){}
+}
+
+function getBobotUraian(){
+  return [
+    parseFloat(document.getElementById('bU1').value)||0,
+    parseFloat(document.getElementById('bU2').value)||0,
+    parseFloat(document.getElementById('bU3').value)||0,
+    parseFloat(document.getElementById('bU4').value)||0,
+    parseFloat(document.getElementById('bU5').value)||0
+  ];
+}
+
+function getTotalBobot(){
+  return getBobotUraian().reduce(function(a,b){return a+b;},0);
+}
+
+function updateBobotTotal(){
+  var total = getTotalBobot();
+  var el = document.getElementById('bobotTotal');
+  el.textContent = 'Total Uraian: ' + total + ' poin';
+  el.className = 'bobot-total ok';
+  recalcKoreksiScores();
+  saveKoreksi();
+}
+
+function renderKunciPG(){
+  var n = parseInt(document.getElementById('pgJumlah').value)||20;
+  koreksiData.pgJumlah = n;
+  // Ensure kunci array has right length
+  while(koreksiData.kunci.length < n) koreksiData.kunci.push('');
+  koreksiData.kunci = koreksiData.kunci.slice(0, n);
+  document.getElementById('pgCountInfo').textContent = n + ' soal PG siap dikoreksi';
+
+  var wrap = document.getElementById('kunciWrap');
+  wrap.innerHTML = '';
+  for(var i=0; i<n; i++){
+    (function(idx){
+      var div = document.createElement('div');
+      div.className = 'kunci-item';
+      var sp = document.createElement('span');
+      sp.textContent = idx+1;
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.maxLength = 1;
+      inp.value = koreksiData.kunci[idx]||'';
+      inp.className = 'kunci-inp' + (inp.value ? ' set' : '');
+      inp.setAttribute('data-idx', idx);
+      inp.addEventListener('input', function(){
+        var val = this.value.toUpperCase().replace(/[^A-E]/g,'');
+        this.value = val;
+        koreksiData.kunci[idx] = val;
+        this.className = val ? 'kunci-inp set' : 'kunci-inp';
+        saveKoreksi();
+        recalcKoreksiScores();
+      });
+      div.appendChild(sp);
+      div.appendChild(inp);
+      wrap.appendChild(div);
+    })(i);
+  }
+  renderKoreksiTable();
+  saveKoreksi();
+}
+
+function resetKunciPG(){
+  if(!confirm('Reset semua kunci jawaban PG?')) return;
+  koreksiData.kunci = [];
+  renderKunciPG();
+}
+
+function initKoreksiSiswa(){
+  if(!koreksiData.siswa || koreksiData.siswa.length === 0){
+    koreksiData.siswa = [];
+    for(var i=0;i<5;i++) koreksiData.siswa.push(makeKoreksiRow());
+  }
+}
+
+function makeKoreksiRow(){
+  return {nama:'', nis:'', pgJawaban:[], uraianSkor:[0,0,0,0,0]};
+}
+
+function renderKoreksiTable(){
+  var n = koreksiData.pgJumlah || 20;
+  var head = document.getElementById('koreksiHead');
+  var body = document.getElementById('koreksiBody');
+
+  // Build header
+  var hRow = '<tr><th style="width:36px">No</th>'+
+    '<th class="left kh-click" style="min-width:130px" onclick="openKModal(\'k_nama\')" title="Klik untuk paste nama sekaligus">Nama<span class="kh-paste">▼ klik paste</span></th>'+
+    '<th class="kh-click" style="width:80px" onclick="openKModal(\'k_nis\')" title="Klik untuk paste NIS">NIS<span class="kh-paste">▼ klik paste</span></th>';
+  hRow += '<th style="min-width:'+(n*30)+'px">Jawaban PG ('+n+' soal)<br><span class="kh-paste" onclick="openKModal(\"k_jawaban\")" style="color:#ef9f27">▼ paste per siswa</span></th>';
+  hRow += '<th style="width:65px">Skor PG</th>';
+  for(var u=1;u<=5;u++){ var uu=u; hRow += '<th class="kh-click" style="width:60px" onclick="openKModal(\"k_ur'+uu+'\")" title="Klik paste Uraian '+uu+'">Uraian '+uu+'<span class="kh-paste" style="color:#7c3aed">▼ paste</span></th>'; }
+  hRow += '<th style="width:70px">Skor Uraian</th><th style="width:70px">Nilai Akhir</th><th style="width:50px">Hapus</th></tr>';
+  head.innerHTML = hRow;
+
+  initKoreksiSiswa();
+  body.innerHTML = '';
+  koreksiData.siswa.forEach(function(s, rowIdx){
+    // Ensure jawaban array length
+    while(s.pgJawaban.length < n) s.pgJawaban.push('');
+    s.pgJawaban = s.pgJawaban.slice(0, n);
+    if(!s.uraianSkor || s.uraianSkor.length < 5) s.uraianSkor = [0,0,0,0,0];
+
+    var bobotUr = getBobotUraian();
+    var totalBobotUr = getTotalBobot();
+
+    // Calc PG score
+    var benarPG = 0;
+    for(var i=0;i<n;i++){
+      if(s.pgJawaban[i] && koreksiData.kunci[i] && s.pgJawaban[i].toUpperCase() === koreksiData.kunci[i].toUpperCase()) benarPG++;
+    }
+    var skorPG = n > 0 ? Math.round(benarPG/n * (100 - totalBobotUr)) : 0;
+
+    // Calc uraian score
+    var skorUr = 0;
+    for(var u=0;u<5;u++) skorUr += parseFloat(s.uraianSkor[u])||0;
+
+    var nilaiAkhir = Math.min(100, Math.round(skorPG + skorUr));
+
+    var tr = document.createElement('tr');
+    var cells = '<td>'+(rowIdx+1)+'</td>';
+    cells += '<td class="left"><input class="name-input" type="text" value="'+escHtml(s.nama||'')+'" placeholder="Nama siswa..." data-row="'+rowIdx+'" data-f="nama" style="width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:5px;font-size:12px"></td>';
+    cells += '<td><input type="text" value="'+escHtml(s.nis||'')+'" placeholder="NIS" data-row="'+rowIdx+'" data-f="nis" style="width:100%;padding:4px 6px;border:1px solid #ddd;border-radius:5px;font-size:12px;text-align:center"></td>';
+
+    // PG cells
+    cells += '<td><div class="jwb-cell">';
+    for(var i=0;i<n;i++){
+      var jVal = s.pgJawaban[i]||'';
+      var jClass = 'jwb-inp';
+      if(jVal && koreksiData.kunci[i]){
+        jClass += (jVal.toUpperCase()===koreksiData.kunci[i].toUpperCase()) ? ' benar' : ' salah';
+      }
+      cells += '<input type="text" maxlength="1" class="'+jClass+'" value="'+escHtml(jVal)+'" data-row="'+rowIdx+'" data-pg="'+i+'" style="width:26px;padding:3px 2px;text-align:center;border:1px solid #ddd;border-radius:4px;font-size:11px;text-transform:uppercase;font-weight:600">';
+    }
+    cells += '</div></td>';
+
+    // Skor PG
+    cells += '<td class="skor-pg">'+benarPG+'/'+n+'<br><small>('+skorPG+')</small></td>';
+
+    // Uraian inputs
+    for(var u=0;u<5;u++){
+      cells += '<td><input type="number" min="0" max="'+bobotUr[u]+'" value="'+(s.uraianSkor[u]||0)+'" data-row="'+rowIdx+'" data-ur="'+u+'" style="width:54px;padding:4px 5px;border:1px solid #ddd;border-radius:5px;font-size:11px;text-align:center"><br><small style="color:#888">max '+bobotUr[u]+'</small></td>';
+    }
+
+    cells += '<td class="skor-ur">'+skorUr.toFixed(1)+'</td>';
+    cells += '<td class="skor-total" style="color:'+(nilaiAkhir>=70?'#0f6e56':'#a32d2d')+'">'+nilaiAkhir+'</td>';
+    cells += '<td><button onclick="deleteKoreksiRow('+rowIdx+')" style="background:none;border:none;cursor:pointer;color:#e24b4a;font-size:14px">&#128465;</button></td>';
+
+    tr.innerHTML = cells;
+    body.appendChild(tr);
+  });
+
+  // Attach events
+  body.querySelectorAll('input[data-f]').forEach(function(inp){
+    inp.addEventListener('change', function(){
+      var row = parseInt(this.getAttribute('data-row'));
+      var f = this.getAttribute('data-f');
+      koreksiData.siswa[row][f] = this.value;
+      saveKoreksi();
+    });
+  });
+  body.querySelectorAll('input[data-pg]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var row = parseInt(this.getAttribute('data-row'));
+      var pg = parseInt(this.getAttribute('data-pg'));
+      var val = this.value.toUpperCase().replace(/[^A-E]/g,'');
+      this.value = val;
+      koreksiData.siswa[row].pgJawaban[pg] = val;
+      saveKoreksi();
+      renderKoreksiTable();
+    });
+  });
+  body.querySelectorAll('input[data-ur]').forEach(function(inp){
+    inp.addEventListener('input', function(){
+      var row = parseInt(this.getAttribute('data-row'));
+      var ur = parseInt(this.getAttribute('data-ur'));
+      var bobotUr = getBobotUraian();
+      var val = Math.min(parseFloat(this.value)||0, bobotUr[ur]);
+      this.value = val;
+      koreksiData.siswa[row].uraianSkor[ur] = val;
+      saveKoreksi();
+      recalcKoreksiScores();
+    });
+  });
+}
+
+function recalcKoreksiScores(){
+  renderKoreksiTable();
+}
+
+function addKoreksiRow(){
+  initKoreksiSiswa();
+  koreksiData.siswa.push(makeKoreksiRow());
+  saveKoreksi();
+  renderKoreksiTable();
+}
+
+function deleteKoreksiRow(idx){
+  if(!confirm('Hapus data siswa ini?')) return;
+  koreksiData.siswa.splice(idx,1);
+  saveKoreksi();
+  renderKoreksiTable();
+}
+
+function clearKoreksi(){
+  if(!confirm('Hapus semua data koreksi siswa?')) return;
+  koreksiData.siswa = [];
+  saveKoreksi();
+  renderKoreksiTable();
+}
+
+function koreksiOtomatis(){
+  var n = koreksiData.pgJumlah||20;
+  var hasKunci = koreksiData.kunci.some(function(k){return k;});
+  if(!hasKunci){ showToast('&#9888; Isi kunci jawaban PG terlebih dahulu!', true); return; }
+  renderKoreksiTable();
+  showToast('&#9989; Koreksi otomatis selesai!');
+}
+
+function printKoreksi(){
+  var n = koreksiData.pgJumlah||20;
+  var bobotUr = getBobotUraian();
+  var totalBobotUr = getTotalBobot();
+  var rows = koreksiData.siswa || [];
+  var kkm = classData[currentClass].kkm||70;
+
+  var trs = '';
+  rows.forEach(function(s,i){
+    var benarPG = 0;
+    for(var j=0;j<n;j++){
+      if(s.pgJawaban[j] && koreksiData.kunci[j] && s.pgJawaban[j].toUpperCase()===koreksiData.kunci[j].toUpperCase()) benarPG++;
+    }
+    var skorPG = n>0 ? Math.round(benarPG/n*(100-totalBobotUr)) : 0;
+    var skorUr = 0;
+    for(var u=0;u<5;u++) skorUr += parseFloat((s.uraianSkor||[])[u])||0;
+    var na = Math.min(100, Math.round(skorPG+skorUr));
+    trs += '<tr><td>'+(i+1)+'</td><td class="left">'+(s.nama||'-')+'</td><td>'+(s.nis||'-')+'</td>'+
+      '<td>'+benarPG+'/'+n+'</td><td>'+skorPG+'</td>';
+    for(var u=0;u<5;u++) trs += '<td>'+((s.uraianSkor||[])[u]||0)+'</td>';
+    trs += '<td>'+skorUr.toFixed(1)+'</td><td style="font-weight:700;color:'+(na>=kkm?'#0a5c37':'#a32d2d')+'">'+na+'</td>'+
+      '<td style="color:'+(na>=kkm?'#0a5c37':'#a32d2d');
+    trs += ';font-weight:700">'+(na>=kkm?'Tuntas':'Belum Tuntas')+'</td></tr>';
+  });
+
+  var urH = '';
+  for(var u=1;u<=5;u++) urH += '<th>Uraian '+u+'<br>(max '+bobotUr[u-1]+')</th>';
+
+  openPrintWindow('Hasil Koreksi Ulangan',
+    '<h2>HASIL KOREKSI ULANGAN HARIAN</h2>'+
+    '<p class="sub">'+escHtml(classData[currentClass].namaSekolah||'SD ...')+' &nbsp;|&nbsp; Kelas '+clsLabel(currentClass)+
+    ' &nbsp;|&nbsp; '+escHtml(classData[currentClass].mataPelajaran||'...')+
+    ' &nbsp;|&nbsp; KKM: '+kkm+'</p>'+
+    '<p style="font-size:11px;margin-bottom:10px;color:#555">PG: '+n+' soal &nbsp;|&nbsp; Bobot PG: '+(100-totalBobotUr)+'% &nbsp;|&nbsp; Bobot Uraian: '+totalBobotUr+'%</p>'+
+    '<table><thead><tr><th>No</th><th class="left">Nama</th><th>NIS</th>'+
+    '<th>Benar PG</th><th>Skor PG</th>'+urH+
+    '<th>Skor Uraian</th><th>Nilai Akhir</th><th>Keterangan</th></tr></thead><tbody>'+trs+'</tbody></table>'
+  );
+}
+
+function initKoreksiView(){
+  // Restore bobot uraian if saved
+  if(koreksiData.bobotUraian && koreksiData.bobotUraian.length===5){
+    for(var u=0;u<5;u++){
+      var el = document.getElementById('bU'+(u+1));
+      if(el) el.value = koreksiData.bobotUraian[u];
+    }
+  }
+  document.getElementById('pgJumlah').value = koreksiData.pgJumlah||20;
+  updateBobotTotal();
+  renderKunciPG();
+}
+
+// Save bobot when changed
+['bU1','bU2','bU3','bU4','bU5'].forEach(function(id){
+  document.getElementById(id).addEventListener('change', function(){
+    koreksiData.bobotUraian = getBobotUraian();
+    saveKoreksi();
+  });
+});
+
+
+/* ===== PASTE COLUMN FEATURE ===== */
+var _pasteField = '';
+var _fieldLabels = {
+  nama: 'Nama Peserta Didik',
+  nis: 'NIS/NISN',
+  uh: 'Nilai UH',
+  uts: 'Nilai UTS',
+  uas: 'Nilai UAS',
+  tugas: 'Nilai Tugas'
+};
+var _fieldDesc = {
+  nama: 'Salin kolom nama dari Excel lalu paste di sini.<br>Satu nama per baris.',
+  nis: 'Salin kolom NIS dari Excel lalu paste di sini.<br>Satu NIS per baris.',
+  uh: 'Salin kolom nilai UH (0–100) lalu paste di sini.<br>Satu angka per baris.',
+  uts: 'Salin kolom nilai UTS (0–100) lalu paste di sini.<br>Satu angka per baris.',
+  uas: 'Salin kolom nilai UAS (0–100) lalu paste di sini.<br>Satu angka per baris.',
+  tugas: 'Salin kolom nilai Tugas (0–100) lalu paste di sini.<br>Satu angka per baris.'
+};
+
+function openModal(field){
+  _pasteField = field;
+  document.getElementById('modalTitle').textContent = '📋 Paste Kolom: ' + _fieldLabels[field];
+  document.getElementById('modalDesc').innerHTML = _fieldDesc[field];
+  document.getElementById('modalTextarea').value = '';
+  document.getElementById('modalPreview').textContent = '';
+  document.getElementById('pasteModal').classList.add('open');
+  setTimeout(function(){ document.getElementById('modalTextarea').focus(); }, 100);
+}
+
+function closeModal(){
+  document.getElementById('pasteModal').classList.remove('open');
+  _pasteField = '';
+}
+
+// Preview live saat ngetik/paste
+document.getElementById('modalTextarea').addEventListener('input', function(){
+  var lines = this.value.split('\n').map(function(l){return l.trim();}).filter(function(l){return l!=='';});
+  var prev = document.getElementById('modalPreview');
+  if(lines.length === 0){ prev.textContent = ''; return; }
+  prev.textContent = lines.length + ' data terdeteksi → akan diisi ke baris 1–' + lines.length;
+});
+
+// Tutup modal kalau klik overlay
+document.getElementById('pasteModal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
+
+// ESC tutup modal
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeModal();
+});
+
+function applyPaste(){
+  if(!_pasteField) return;
+  var raw = document.getElementById('modalTextarea').value;
+  var lines = raw.split('\n').map(function(l){ return l.trim(); }).filter(function(l){ return l !== ''; });
+  if(lines.length === 0){ showToast('⚠️ Tidak ada data yang di-paste!', true); return; }
+
+  var data = classData[currentClass];
+  // Tambah baris baru jika kurang
+  while(data.rows.length < lines.length){
+    data.rows.push({nama:'',nis:'',uh:'',uts:'',uas:'',tugas:''});
+  }
+
+  var isNumeric = (_pasteField === 'uh' || _pasteField === 'uts' || _pasteField === 'uas' || _pasteField === 'tugas');
+  var filled = 0;
+  lines.forEach(function(val, i){
+    if(isNumeric){
+      // Ganti koma ke titik (format Indonesia)
+      val = val.replace(',', '.');
+      var num = parseFloat(val);
+      if(isNaN(num)) val = '';
+      else val = Math.min(100, Math.max(0, num)).toString();
+    }
+    data.rows[i][_pasteField] = val;
+    filled++;
+  });
+
+  autoSave();
+  recalcAll();
+  closeModal();
+  showToast('✅ ' + filled + ' data berhasil diisi ke kolom ' + _fieldLabels[_pasteField] + '!');
+}
+
+// Juga: paste langsung dari keyboard di textarea (Ctrl+V sudah native), tapi
+// tambahkan shortcut Enter pada textarea supaya bisa navigate
+document.getElementById('modalTextarea').addEventListener('keydown', function(e){
+  if(e.key === 'Enter' && e.ctrlKey){ applyPaste(); }
+});
+
+
+/* ===== PASTE KOREKSI FEATURE ===== */
+var _kMode = ''; // 'kunci' | 'k_nama' | 'k_nis' | 'k_jawaban' | 'k_ur1'..'k_ur5'
+
+var _kLabels = {
+  kunci   : 'Kunci Jawaban PG — Semua Soal',
+  k_nama  : 'Nama Siswa — Semua Baris',
+  k_nis   : 'NIS — Semua Baris',
+  k_jawaban: 'Jawaban PG — Per Siswa',
+  k_ur1:'Nilai Uraian 1 — Semua Siswa',
+  k_ur2:'Nilai Uraian 2 — Semua Siswa',
+  k_ur3:'Nilai Uraian 3 — Semua Siswa',
+  k_ur4:'Nilai Uraian 4 — Semua Siswa',
+  k_ur5:'Nilai Uraian 5 — Semua Siswa'
+};
+var _kDescs = {
+  kunci: 'Paste semua kunci jawaban PG sekaligus.<br><b>Format:</b> satu huruf per baris (A↵B↵C), atau satu string "ABCDA", atau dipisah spasi "A B C D".',
+  k_nama: 'Salin kolom <b>Nama Siswa</b> dari Excel → paste di sini.<br>Satu nama per baris.',
+  k_nis: 'Salin kolom <b>NIS</b> dari Excel → paste di sini.<br>Satu NIS per baris.',
+  k_jawaban: 'Paste jawaban PG <b>satu siswa</b> sekaligus.<br>Format: satu huruf per baris, atau string "ABCDA".<br>Pilih siswa yang dituju dari daftar di bawah.',
+  k_ur1:'Paste nilai <b>Uraian 1</b> semua siswa.<br>Satu angka per baris, urut sesuai baris tabel.',
+  k_ur2:'Paste nilai <b>Uraian 2</b> semua siswa.<br>Satu angka per baris.',
+  k_ur3:'Paste nilai <b>Uraian 3</b> semua siswa.<br>Satu angka per baris.',
+  k_ur4:'Paste nilai <b>Uraian 4</b> semua siswa.<br>Satu angka per baris.',
+  k_ur5:'Paste nilai <b>Uraian 5</b> semua siswa.<br>Satu angka per baris.'
+};
+
+function openKModal(mode){
+  _kMode = mode;
+  _pasteField = ''; // matikan mode nilai biasa
+
+  document.getElementById('modalTitle').innerHTML = '📋 Paste: ' + (_kLabels[mode]||mode);
+  document.getElementById('modalDesc').innerHTML  = _kDescs[mode]||'';
+
+  // Hapus extra elemen lama jika ada
+  var ex = document.getElementById('_kModalExtra');
+  if(ex) ex.remove();
+
+  // Untuk jawaban per siswa: tambah dropdown pilih siswa
+  if(mode === 'k_jawaban'){
+    initKoreksiSiswa();
+    var sel = '<div id="_kModalExtra" style="margin-bottom:8px"><label style="font-size:11px;color:#666;font-weight:700;display:block;margin-bottom:4px">Pilih siswa (baris ke-):</label>';
+    sel += '<select id="_kSiswaIdx" style="padding:5px 10px;border-radius:7px;border:1px solid #ccc;font-size:13px;width:100%">';
+    koreksiData.siswa.forEach(function(s,i){
+      sel += '<option value="'+i+'">Baris '+(i+1)+(s.nama?' — '+s.nama:'')+'</option>';
+    });
+    sel += '</select></div>';
+    var ta = document.getElementById('modalTextarea');
+    ta.insertAdjacentHTML('beforebegin', sel);
+  }
+
+  // Placeholder sesuai mode
+  var ta = document.getElementById('modalTextarea');
+  ta.value = '';
+  ta.placeholder = (mode==='kunci'||mode==='k_jawaban')
+    ? 'A\nB\nC\nD\nA\n...\n\natau paste "ABCDABCD" sekaligus'
+    : mode.startsWith('k_ur')
+    ? '85\n90\n75\n80\n...'
+    : 'Data baris 1\nData baris 2\n...';
+
+  document.getElementById('modalPreview').textContent = '';
+
+  // Set tombol apply → applyKPaste
+  document.getElementById('modalApplyBtn').onclick = applyKPaste;
+
+  document.getElementById('pasteModal').classList.add('open');
+  setTimeout(function(){ ta.focus(); }, 100);
+}
+
+// Override openModal supaya reset state koreksi
+var _origOpenModal = openModal;
+openModal = function(field){
+  _kMode = '';
+  var ex = document.getElementById('_kModalExtra');
+  if(ex) ex.remove();
+  document.getElementById('modalApplyBtn').onclick = applyPaste;
+  _origOpenModal(field);
+};
+
+// Override closeModal
+var _origCloseModal = closeModal;
+closeModal = function(){
+  _kMode = '';
+  var ex = document.getElementById('_kModalExtra');
+  if(ex) ex.remove();
+  document.getElementById('modalApplyBtn').onclick = applyPaste;
+  _origCloseModal();
+};
+
+// Parse jawaban PG — support per baris, satu string, atau spasi
+function parseJawaban(raw){
+  var trimmed = raw.trim();
+  // Satu baris tanpa newline → split per karakter
+  var lines = trimmed.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+  var result = [];
+  if(lines.length === 1 && !/ /.test(lines[0]) && lines[0].length > 1){
+    // "ABCDA" → split
+    result = lines[0].toUpperCase().split('').filter(function(c){return /[A-E]/.test(c);});
+  } else {
+    lines.forEach(function(l){
+      // bisa "A B C" dipisah spasi
+      l.split(/\s+/).forEach(function(tok){
+        if(tok.length===1 && /[A-Ea-e]/.test(tok)) result.push(tok.toUpperCase());
+        else if(tok.length>1){
+          tok.split('').forEach(function(c){
+            if(/[A-Ea-e]/.test(c)) result.push(c.toUpperCase());
+          });
+        }
+      });
+    });
+  }
+  return result;
+}
+
+function parseLines(raw){
+  return raw.split('\n').map(function(l){return l.trim();}).filter(Boolean);
+}
+
+function applyKPaste(){
+  var mode = _kMode;
+  var raw  = document.getElementById('modalTextarea').value;
+  if(!raw.trim()){ showToast('⚠️ Tidak ada data!', true); return; }
+
+  if(mode === 'kunci'){
+    var jwb = parseJawaban(raw);
+    var n   = koreksiData.pgJumlah || 20;
+    while(koreksiData.kunci.length < n) koreksiData.kunci.push('');
+    jwb.forEach(function(j,i){ if(i<n) koreksiData.kunci[i] = j; });
+    saveKoreksi();
+    renderKunciPG();
+    closeModal();
+    showToast('✅ ' + Math.min(jwb.length,n) + ' kunci jawaban berhasil diisi!');
+
+  } else if(mode === 'k_nama' || mode === 'k_nis'){
+    var key   = mode === 'k_nama' ? 'nama' : 'nis';
+    var label = mode === 'k_nama' ? 'Nama' : 'NIS';
+    var lines = parseLines(raw);
+    initKoreksiSiswa();
+    while(koreksiData.siswa.length < lines.length) koreksiData.siswa.push(makeKoreksiRow());
+    lines.forEach(function(v,i){ koreksiData.siswa[i][key] = v; });
+    saveKoreksi();
+    renderKoreksiTable();
+    closeModal();
+    showToast('✅ ' + lines.length + ' ' + label + ' berhasil diisi!');
+
+  } else if(mode === 'k_jawaban'){
+    var selEl  = document.getElementById('_kSiswaIdx');
+    var rowIdx = selEl ? parseInt(selEl.value)||0 : 0;
+    var jwb    = parseJawaban(raw);
+    var n      = koreksiData.pgJumlah || 20;
+    initKoreksiSiswa();
+    while(koreksiData.siswa.length <= rowIdx) koreksiData.siswa.push(makeKoreksiRow());
+    var s = koreksiData.siswa[rowIdx];
+    while(s.pgJawaban.length < n) s.pgJawaban.push('');
+    jwb.forEach(function(j,i){ if(i<n) s.pgJawaban[i] = j; });
+    saveKoreksi();
+    renderKoreksiTable();
+    closeModal();
+    showToast('✅ ' + Math.min(jwb.length,n) + ' jawaban PG baris '+(rowIdx+1)+' berhasil diisi!');
+
+  } else if(mode.startsWith('k_ur')){
+    var urIdx  = parseInt(mode.replace('k_ur','')) - 1;
+    var bobot  = getBobotUraian();
+    var maxVal = bobot[urIdx];
+    var lines  = parseLines(raw);
+    initKoreksiSiswa();
+    while(koreksiData.siswa.length < lines.length) koreksiData.siswa.push(makeKoreksiRow());
+    lines.forEach(function(v,i){
+      var num = Math.min(maxVal, Math.max(0, parseFloat(v.replace(',','.'))||0));
+      if(!koreksiData.siswa[i].uraianSkor || koreksiData.siswa[i].uraianSkor.length < 5)
+        koreksiData.siswa[i].uraianSkor = [0,0,0,0,0];
+      koreksiData.siswa[i].uraianSkor[urIdx] = num;
+    });
+    saveKoreksi();
+    renderKoreksiTable();
+    closeModal();
+    showToast('✅ ' + lines.length + ' nilai Uraian '+(urIdx+1)+' berhasil diisi!');
+  }
+}
+
+// Override preview textarea supaya akurat untuk mode koreksi juga
+var _origTextInput = null;
+(function(){
+  var ta = document.getElementById('modalTextarea');
+  // Hapus listener lama (tidak bisa langsung, tambah handler baru yang cek mode)
+  ta.addEventListener('input', function(){
+    if(!_kMode) return; // mode nilai biasa sudah punya handler sendiri
+    var raw = this.value;
+    var prev = document.getElementById('modalPreview');
+    if(!raw.trim()){ prev.textContent=''; return; }
+    if(_kMode==='kunci'||_kMode==='k_jawaban'){
+      var parsed = parseJawaban(raw);
+      var n = koreksiData.pgJumlah||20;
+      prev.textContent = parsed.length + ' huruf terdeteksi' + (parsed.length > n ? ' (akan dipakai '+n+' soal pertama)' : '');
+    } else {
+      var lines = parseLines(raw);
+      prev.textContent = lines.length + ' data terdeteksi → akan diisi ke baris 1–' + lines.length;
+    }
+  });
+})();
+
+// Ctrl+Enter apply saat modal koreksi
+document.getElementById('modalTextarea').addEventListener('keydown', function(e){
+  if(e.key==='Enter' && e.ctrlKey){
+    if(_kMode) applyKPaste();
+    // else sudah ditangani handler asli
+  }
+});
+
+// PENTING: Ganti GDRIVE_CLIENT_ID dengan Client ID OAuth 2.0 (Web application)
+// dari Google Cloud Console (https://console.cloud.google.com/apis/credentials).
+// Aktifkan Google Drive API dan tambahkan domain tempat file ini dihosting
+// ke "Authorized JavaScript origins".
+var GDRIVE_CLIENT_ID = '931966660360-i9b7ttpplerdrocavn03gpch8onsuq9o.apps.googleusercontent.com';
+var GDRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+var GDRIVE_FILENAME = 'DaftarNilai_2026_2027.json';
+var gdriveToken = null;
+var gdriveFileId = localStorage.getItem('gdrive_fileId_2026_2027') || null;
+var gdriveTokenClient = null;
+
+(function loadGIS(){
+  var s = document.createElement('script');
+  s.src = 'https://accounts.google.com/gsi/client';
+  s.async = true;
+  s.onload = function(){
+    if(GDRIVE_CLIENT_ID.indexOf('GANTI_DENGAN') === 0) return;
+    gdriveTokenClient = google.accounts.oauth2.initTokenClient({
+      client_id: GDRIVE_CLIENT_ID,
+      scope: GDRIVE_SCOPE,
+      callback: function(resp){
+        if(resp.error){ showToast('&#10060; Gagal login Google: '+resp.error, true); return; }
+        gdriveToken = resp.access_token;
+        document.getElementById('driveAuthBtn').textContent = '\u2705 Terhubung ke Google Drive';
+        document.getElementById('driveSaveBtn').style.display = '';
+        document.getElementById('driveLoadBtn').style.display = '';
+        document.getElementById('driveStatus').textContent = 'Akun Google tersambung';
+      }
+    });
+  };
+  document.head.appendChild(s);
+})();
+
+function gdriveAuth(){
+  if(GDRIVE_CLIENT_ID.indexOf('GANTI_DENGAN') === 0){
+    showToast('&#9888; Fitur Google Drive belum dikonfigurasi. Atur GDRIVE_CLIENT_ID di kode (lihat komentar pada bagian script).', true);
+    return;
+  }
+  if(!gdriveTokenClient){ showToast('&#9888; Google library belum siap, coba lagi sebentar.', true); return; }
+  gdriveTokenClient.requestAccessToken({prompt: gdriveToken ? '' : 'consent'});
+}
+
+function gdriveEnsureAuth(cb){
+  if(gdriveToken){ cb(); return; }
+  if(!gdriveTokenClient){ showToast('&#9888; Google library belum siap.', true); return; }
+  gdriveTokenClient.callback = function(resp){
+    if(resp.error){ showToast('&#10060; Gagal login Google: '+resp.error, true); return; }
+    gdriveToken = resp.access_token;
+    document.getElementById('driveAuthBtn').textContent = '\u2705 Terhubung ke Google Drive';
+    document.getElementById('driveSaveBtn').style.display = '';
+    document.getElementById('driveLoadBtn').style.display = '';
+    cb();
+    // restore default callback
+    gdriveTokenClient.callback = arguments.callee.caller;
+  };
+  gdriveTokenClient.requestAccessToken({prompt:'consent'});
+}
+
+function gdriveSave(){
+  saveMetaFromDOM();
+  gdriveEnsureAuth(function(){
+    document.getElementById('driveStatus').textContent = 'Menyimpan ke Drive...';
+    var payload = JSON.stringify({classData: classData, koreksiData: (typeof koreksiData!=='undefined'?koreksiData:null)});
+    var metadata = {name: GDRIVE_FILENAME, mimeType: 'application/json'};
+
+    var boundary = '-------314159265358979323846';
+    var delim = "\r\n--" + boundary + "\r\n";
+    var closeDelim = "\r\n--" + boundary + "--";
+    var body = delim +
+      'Content-Type: application/json; charset=UTF-8\r\n\r\n' +
+      JSON.stringify(metadata) + delim +
+      'Content-Type: application/json\r\n\r\n' +
+      payload + closeDelim;
+
+    var url = gdriveFileId
+      ? 'https://www.googleapis.com/upload/drive/v3/files/' + gdriveFileId + '?uploadType=multipart'
+      : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+    var method = gdriveFileId ? 'PATCH' : 'POST';
+
+    fetch(url, {
+      method: method,
+      headers: {
+        'Authorization': 'Bearer ' + gdriveToken,
+        'Content-Type': 'multipart/related; boundary="' + boundary + '"'
+      },
+      body: body
+    }).then(function(r){ return r.json(); })
+      .then(function(data){
+        if(data.error){ throw new Error(data.error.message); }
+        gdriveFileId = data.id;
+        localStorage.setItem('gdrive_fileId_2026_2027', gdriveFileId);
+        document.getElementById('driveStatus').textContent = 'Tersimpan ke Drive \u2713';
+        showToast('&#9729; Data berhasil disimpan ke Google Drive!');
+      }).catch(function(e){
+        showToast('&#10060; Gagal simpan ke Drive: '+e.message, true);
+        document.getElementById('driveStatus').textContent = '';
+      });
+  });
+}
+
+function gdriveLoad(){
+  gdriveEnsureAuth(function(){
+    document.getElementById('driveStatus').textContent = 'Memuat dari Drive...';
+    var proceed = function(fileId){
+      fetch('https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media', {
+        headers: {'Authorization': 'Bearer ' + gdriveToken}
+      }).then(function(r){ return r.json(); })
+        .then(function(data){
+          if(data.classData){
+            classData = migrateClassData(data.classData);
+            renderTable();
+            if(currentView==='analisis') renderAnalisis();
+          }
+          if(data.koreksiData && typeof koreksiData!=='undefined'){
+            koreksiData = data.koreksiData;
+            saveKoreksi();
+            if(typeof renderKoreksiTable==='function') renderKoreksiTable();
+            if(typeof renderKunciPG==='function') renderKunciPG();
+          }
+          document.getElementById('driveStatus').textContent = 'Dimuat dari Drive \u2713';
+          showToast('&#11015; Data berhasil dimuat dari Google Drive!');
+          setSaveDot(true);
+        }).catch(function(e){
+          showToast('&#10060; Gagal memuat dari Drive: '+e.message, true);
+          document.getElementById('driveStatus').textContent = '';
+        });
+    };
+
+    if(gdriveFileId){
+      proceed(gdriveFileId);
+    } else {
+      // cari file berdasarkan nama
+      fetch('https://www.googleapis.com/drive/v3/files?q=' + encodeURIComponent("name='" + GDRIVE_FILENAME + "' and trashed=false") + '&fields=files(id,name)', {
+        headers: {'Authorization': 'Bearer ' + gdriveToken}
+      }).then(function(r){ return r.json(); })
+        .then(function(data){
+          if(data.files && data.files.length){
+            gdriveFileId = data.files[0].id;
+            localStorage.setItem('gdrive_fileId_2026_2027', gdriveFileId);
+            proceed(gdriveFileId);
+          } else {
+            showToast('&#9888; Belum ada file tersimpan di Drive. Klik "Simpan ke Drive" dulu.', true);
+            document.getElementById('driveStatus').textContent = '';
+          }
+        }).catch(function(e){
+          showToast('&#10060; Gagal mencari file di Drive: '+e.message, true);
+          document.getElementById('driveStatus').textContent = '';
+        });
+    }
+  });
+}
+
+
+
+
+renderTable();
+initKoreksiView();
+</script>
+</body>
+</html>
